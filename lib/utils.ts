@@ -2,6 +2,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 // import { number } from "zod";
 import qs from "query-string";
+import { CURRENCY } from "@/lib/constants";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -55,7 +56,7 @@ export function round2(value: number | string) {
 }
 
 const CURRENCY_FORMATTER = new Intl.NumberFormat("en-US", {
-  currency: "PHP",
+  currency: CURRENCY,
   style: "currency",
   minimumFractionDigits: 2,
 });

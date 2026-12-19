@@ -1,3 +1,5 @@
+import { CURRENCY } from "@/lib/constants";
+
 const base = process.env.PAYPAL_API || "https://api-m.sandbox.paypal.com";
 
 export const paypal = {
@@ -16,8 +18,8 @@ export const paypal = {
         purchase_units: [
           {
             amount: {
-              currency_code: "USD",
-              value: price,
+              currency_code: CURRENCY,
+              value: price.toFixed(2),
             },
           },
         ],
