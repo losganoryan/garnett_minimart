@@ -11,6 +11,7 @@ import { auth, signIn, signOut } from "@/auth";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { hashSync } from "bcrypt-ts-edge";
 import { prisma } from "@/db/prisma";
+import { assertAdmin } from "../auth-guard";
 import { formatError } from "../utils";
 import { ShippingAddress } from "@/types";
 import { PAGE_SIZE } from "../constants";
@@ -90,15 +91,6 @@ export async function signUpUser(prevState: unknown, formData: FormData) {
 
     return { success: true, message: formatError(error) };
   }
-}
-
-// Get user by the ID
-export async function getUserById(userId: string) {
-  const user = await prisma.user.findFirst({
-    where: { id: userId },
-  });
-  if (!user) throw new Error("User not found");
-  return user;
 }
 
 // Update the user's address
@@ -194,6 +186,8 @@ export async function getAllUsers({
   page: number;
   query: string;
 }) {
+  await assertAdmin();
+
   const queryFilter: Prisma.UserWhereInput =
     query && query !== "all"
       ? {
@@ -208,6 +202,7 @@ export async function getAllUsers({
     where: {
       ...queryFilter,
     },
+    omit: { password: true },
     orderBy: { createdAt: "desc" },
     take: limit,
     skip: (page - 1) * limit,
@@ -224,6 +219,8 @@ export async function getAllUsers({
 // Delete a user
 export async function deleteUser(id: string) {
   try {
+    await assertAdmin();
+
     await prisma.user.delete({ where: { id } });
 
     revalidatePath("/admin/users");
@@ -243,6 +240,8 @@ export async function deleteUser(id: string) {
 // Update a user
 export async function updateUser(user: z.infer<typeof updateUserSchema>) {
   try {
+    await assertAdmin();
+
     await prisma.user.update({
       where: { id: user.id },
       data: {

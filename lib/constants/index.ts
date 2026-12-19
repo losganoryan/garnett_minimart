@@ -7,8 +7,8 @@ export const LATEST_PRODUCTS_LIMIT =
   Number(process.env.LATEST_PRODUCTS_LIMIT) || 4;
 
 export const signInDefaultValues = {
-  email: "gierazon_admin@gmail.com",
-  password: "123456",
+  email: "",
+  password: "",
 };
 
 export const signUpDefaultValues = {
@@ -63,6 +63,3 @@ export const reviewFormDefaultValues = {
 };
 
 export const SENDER_EMAIL = process.env.SENDER_EMAIL || "admin@ichooseiccb.com";
-
-export const SEMAPHORE_API_KEY =
-  process.env.SEMAPHORE_API_KEY || "8a7398df9b62a71fcd210dd5830d08c5";
